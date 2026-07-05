@@ -1,0 +1,16 @@
+<div id="habit-{{ habit.id }}" class="flex items-center justify-between bg-white border border-stone-200 rounded-lg px-4 py-3">
+  <div class="flex items-center gap-3">
+    <button
+      hx-post="{{ url_for('toggle_habit', habit_id=habit.id) }}"
+      hx-target="#habit-{{ habit.id }}"
+      hx-swap="outerHTML"
+      class="w-6 h-6 rounded-md border flex items-center justify-center
+        {% if habit.is_done_today() %}bg-emerald-100 border-emerald-300 text-emerald-600{% else %}border-stone-300 text-transparent{% endif %}">
+      ✓
+    </button>
+    <span class="text-stone-700">{{ habit.name }}</span>
+  </div>
+  <form method="POST" action="{{ url_for('delete_habit', habit_id=habit.id) }}">
+    <button type="submit" class="text-xs text-stone-400 hover:text-red-500">Supprimer</button>
+  </form>
+</div>
